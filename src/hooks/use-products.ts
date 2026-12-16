@@ -59,6 +59,7 @@ export type ApiProduct = {
   inquiry_only?: boolean;
   show_price_inquiry_mode?: boolean;
   variants?: ProductVariant[];
+  home_sort_number?: number | null;
   colors?: Color[];
 };
 
@@ -73,6 +74,7 @@ export type Product = {
   imageMeta?: ProductImage[];
   sizes: string[];
   variants?: ProductVariant[];
+  home_sort_number?: number | null;
   colors: Color[];
   status: string;
   inquiryOnly: boolean;
@@ -208,6 +210,7 @@ const normalizeProduct = (product: ApiProduct, index: number): Product => {
     imageMeta: gallery,
     sizes,
     variants: product.variants,
+    home_sort_number: product.home_sort_number,
     colors: colors ?? [],
     status: product.status ?? "active",
     inquiryOnly,

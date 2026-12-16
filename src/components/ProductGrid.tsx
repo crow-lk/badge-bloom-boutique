@@ -12,6 +12,11 @@ const ProductGrid = () => {
 
   const products = data?.length ? data : !isLoading ? fallbackProducts : [];
   const visibleProducts = sortProductsNewestFirst(filterActiveProducts(products));
+  const pinnedProducts = visibleProducts
+    .filter((product) => product.home_sort_number != null && product.home_sort_number >= 1 && product.home_sort_number <= 20)
+    .sort((a, b) => (a.home_sort_number ?? 0) - (b.home_sort_number ?? 0));
+  const pinnedIds = new Set(pinnedProducts.map((product) => product.id));
+  const homeProducts = [...pinnedProducts, ...visibleProducts.filter((product) => !pinnedIds.has(product.id))];
 
   return (
     <section id="shop" className="py-24 bg-background">
@@ -47,8 +52,8 @@ const ProductGrid = () => {
                   </div>
                 </div>
               ))
-            : visibleProducts.flatMap((product) =>
-                getProductCardVariants(product).map((cardVariant) => (
+            : homeProducts.flatMap((product) =>
+                (pinnedIds.has(product.id) ? [{ key: String(product.id), image: product.image, color: undefined }] : getProductCardVariants(product)).map((cardVariant) => (
                   <ProductCard
                     key={cardVariant.key}
                     image={cardVariant.image}
